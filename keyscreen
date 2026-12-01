@@ -256,9 +256,9 @@ class KeyReader(threading.Thread):
             return "␣"
         text = self.layout.base(code) if self.layout else ""
         if printable_text(text) and len(text) == 1:
-            return text.upper()
+            return text.lower()
         if not printable_text(text) and code in CHARS:
-            return CHARS[code][0].upper()
+            return CHARS[code][0]
         name = SPECIAL.get(code)
         if name:
             return name

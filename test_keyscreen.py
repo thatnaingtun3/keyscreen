@@ -114,14 +114,14 @@ class KeyReaderTests(unittest.TestCase):
         reader, rec = reading()
         reader.handle(e.KEY_LEFTCTRL, 1)
         reader.handle(e.KEY_C, 1)
-        self.assertEqual(rec.events, [("Ctrl+C", False)])
+        self.assertEqual(rec.events, [("Ctrl+c", False)])
 
     def test_combo_keeps_shift_in_name(self):
         reader, rec = reading()
         reader.handle(e.KEY_LEFTCTRL, 1)
         reader.handle(e.KEY_LEFTSHIFT, 1)
         reader.handle(e.KEY_S, 1)
-        self.assertEqual(rec.texts, ["Ctrl+Shift+S"])
+        self.assertEqual(rec.texts, ["Ctrl+Shift+s"])
 
     def test_special_key(self):
         reader, rec = reading()
@@ -187,7 +187,7 @@ class LayoutTests(unittest.TestCase):
         reader.handle(e.KEY_A, 1)
         reader.handle(e.KEY_LEFTCTRL, 1)
         reader.handle(e.KEY_C, 1)
-        self.assertEqual(rec.events, [("a", True), ("Ctrl+C", False)])
+        self.assertEqual(rec.events, [("a", True), ("Ctrl+c", False)])
 
 
 class TextFilterTests(unittest.TestCase):
@@ -236,7 +236,7 @@ class ComboTests(unittest.TestCase):
         for code in (e.KEY_LEFTMETA, e.KEY_LEFTCTRL, e.KEY_LEFTALT):
             reader.handle(code, 1)
         reader.handle(e.KEY_Q, 1)
-        self.assertEqual(rec.events, [("Ctrl+Super+Alt+Q", False)])
+        self.assertEqual(rec.events, [("Ctrl+Super+Alt+q", False)])
 
     def test_typing_after_a_combo_starts_a_new_item(self):
         reader, rec = reading()
@@ -245,7 +245,7 @@ class ComboTests(unittest.TestCase):
         reader.handle(e.KEY_LEFTCTRL, 0)
         reader.handle(e.KEY_H, 1)
         reader.handle(e.KEY_I, 1)
-        self.assertEqual(rec.events, [("Ctrl+C", False), ("h", True), ("i", True)])
+        self.assertEqual(rec.events, [("Ctrl+c", False), ("h", True), ("i", True)])
 
     def test_held_modifier_repeats_do_not_duplicate_it(self):
         reader, rec = reading()
@@ -253,7 +253,7 @@ class ComboTests(unittest.TestCase):
         reader.handle(e.KEY_LEFTCTRL, 2)
         reader.handle(e.KEY_LEFTCTRL, 2)
         reader.handle(e.KEY_V, 1)
-        self.assertEqual(rec.events, [("Ctrl+V", False)])
+        self.assertEqual(rec.events, [("Ctrl+v", False)])
 
     def test_caps_lock_uppercases_letters(self):
         layout = ks.Layout("us")
